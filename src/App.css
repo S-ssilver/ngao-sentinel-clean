@@ -2901,6 +2901,423 @@ button {
 }
 
 
+.footage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.footage-tab {
+  border: 1px solid #e2e8f0;
+  background: transparent;
+  color: #475569;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.footage-tab:hover {
+  background: #f1f5f9;
+}
+
+.footage-tab.active {
+  background: #172554;
+  color: #ffffff;
+  border-color: #172554;
+}
+
+.footage-tab:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.footage-empty {
+  padding: 32px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.footage-empty h2 {
+  margin-top: 0;
+}
+
+.footage-muted {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.footage-player {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.footage-player img,
+.footage-player video {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .footage-tab {
+    flex: 1;
+    padding: 10px 8px;
+  }
+
+  .footage-empty {
+    padding: 24px 16px;
+  }
+}
+
+
+/* ===== NGAO SENTINEL FOOTAGE ===== */
+
+.footage-page {
+  color: #172033;
+}
+
+.footage-eyebrow {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.footage-main-tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid #e2e8f0;
+  margin: 24px 0;
+}
+
+.footage-main-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footage-main-tabs button:hover {
+  color: #1d4ed8;
+}
+
+.footage-main-tabs button.active {
+  color: #1d4ed8;
+  border-bottom-color: #2563eb;
+}
+
+.footage-toolbar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.footage-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding: 0 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #64748b;
+}
+
+.footage-search input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #172033;
+  font-size: 14px;
+}
+
+.footage-toolbar select {
+  min-width: 150px;
+  padding: 11px 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+}
+
+.footage-workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.6fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.footage-library,
+.footage-preview {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.footage-library-header {
+  padding: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.footage-library-header h2,
+.footage-preview-header h2 {
+  font-size: 17px;
+  margin: 0;
+  color: #172033;
+}
+
+.footage-library-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.footage-video-list {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.footage-video-item {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.footage-video-item:hover {
+  background: #f8fafc;
+  border-color: #dbeafe;
+}
+
+.footage-video-item.selected {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.footage-video-thumbnail {
+  width: 86px;
+  min-width: 86px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #172033;
+  color: white;
+  border-radius: 7px;
+}
+
+.footage-video-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.footage-video-details strong {
+  font-size: 13px;
+  color: #172033;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footage-video-details span {
+  font-size: 12px;
+  color: #2563eb;
+}
+
+.footage-video-details small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.footage-preview-header {
+  padding: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.footage-preview-header p {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #64748b;
+  margin: 0 0 8px;
+}
+
+.footage-preview video {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  max-height: 520px;
+  background: #0f172a;
+}
+
+.footage-preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 320px;
+  background: #0f172a;
+  color: #94a3b8;
+}
+
+.footage-preview-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.footage-preview-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.footage-no-videos {
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.footage-no-videos p {
+  color: #334155;
+  font-weight: 600;
+}
+
+.footage-no-videos small {
+  font-size: 12px;
+}
+
+.footage-live-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 70px 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.footage-live-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.footage-live-panel h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.footage-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.footage-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #94a3b8;
+  border-radius: 50%;
+}
+
+.footage-live-panel > p {
+  max-width: 480px;
+  margin-top: 20px;
+  line-height: 1.7;
+  color: #64748b;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .footage-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .footage-video-list {
+    max-height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footage-toolbar {
+    flex-direction: column;
+  }
+
+  .footage-toolbar select {
+    width: 100%;
+  }
+
+  .footage-main-tabs {
+    gap: 18px;
+  }
+
+  .footage-preview video {
+    min-height: 200px;
+  }
+
+  .footage-preview-info {
+    flex-direction: column;
+  }
+}
+
+
+
 
 
 
